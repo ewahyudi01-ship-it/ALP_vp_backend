@@ -1,0 +1,34 @@
+import "dotenv/config";
+import express, { Request, Response, NextFunction } from "express";
+import path from "path";
+import courseRoutes from "./routes/courseRoutes";
+import authRoutes from "./routes/AuthRoutes";
+
+const app = express();
+const PORT = Number(process.env.PORT) || 3000;
+
+// ---- Middleware ----
+app.use(express.json());
+
+// Middleware tambahan
+app.use((req: Request, res: Response, next: NextFunction) => {
+  next();
+});
+
+// ---- Static files ----
+// Mengakses foto melalui /uploads/nama-file.jpg
+app.use("/uploads", express.static(path.join(__dirname, "..", "uploads")));
+
+// ---- Main route ----
+app.get("/", (req: Request, res: Response) => {
+  res.json({ message: "Server ALP jalan" });
+});
+
+// ---- API Routes ----
+app.use("/courses", courseRoutes);
+app.use("/auth", authRoutes);
+
+// ---- Start server ----
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server jalan di http://localhost:${PORT}`);
+});

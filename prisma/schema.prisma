@@ -1,0 +1,59 @@
+// File ini isinya definisi tabel-tabel di database Postgres.
+// Kalau ada perubahan, jalankan: npx prisma migrate dev --name <nama_perubahan>
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  nama      String
+  email     String   @unique
+  password  String
+  role      String   @default("mahasiswa") // "mahasiswa" atau "dosen"
+  foto      String? // path foto di folder uploads, contoh: "uploads/foto_jordan.jpg"
+  bio       String?
+  createdAt DateTime @default(now())
+
+  courses Course[]
+}
+
+model Course {
+  id        Int      @id @default(autoincrement())
+  judul     String
+  deskripsi String
+  gambar    String?
+  createdAt DateTime @default(now())
+
+  pembuatId Int
+  pembuat   User    @relation(fields: [pembuatId], references: [id])
+  topik     Topik[]
+}
+
+model Topik {
+  id        Int     @id @default(autoincrement())
+  judul     String
+  deskripsi String
+  gambar    String?
+  urutan    Int     @default(1)
+
+  courseId Int
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  pages    Page[]
+}
+
+model Page {
+  id     Int     @id @default(autoincrement())
+  judul  String
+  isi    String // deskripsi / penjelasan materi
+  gambar String?
+  urutan Int     @default(1)
+
+  topikId Int
+  topik   Topik @relation(fields: [topikId], references: [id], onDelete: Cascade)
+}
