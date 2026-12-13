@@ -3,6 +3,7 @@ import express, { Request, Response, NextFunction } from "express";
 import path from "path";
 import courseRoutes from "./routes/courseRoutes";
 import authRoutes from "./routes/AuthRoutes";
+import topicRoutes from "./routes/topicRoutes";
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -27,6 +28,7 @@ app.get("/", (req: Request, res: Response) => {
 // ---- API Routes ----
 app.use("/courses", courseRoutes);
 app.use("/auth", authRoutes);
+app.use("/topics", topicRoutes);
 
 // ---- Start server ----
 app.listen(PORT, "0.0.0.0", () => {
