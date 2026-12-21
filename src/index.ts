@@ -4,6 +4,7 @@ import path from "path";
 import courseRoutes from "./routes/courseRoutes";
 import authRoutes from "./routes/AuthRoutes";
 import topicRoutes from "./routes/topicRoutes";
+import pageRoutes from "./routes/pageRoutes";
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -29,6 +30,7 @@ app.get("/", (req: Request, res: Response) => {
 app.use("/courses", courseRoutes);
 app.use("/auth", authRoutes);
 app.use("/topics", topicRoutes);
+app.use("/pages", pageRoutes);
 
 // ---- Start server ----
 app.listen(PORT, "0.0.0.0", () => {
