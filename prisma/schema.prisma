@@ -21,6 +21,7 @@ model User {
   createdAt DateTime @default(now())
 
   courses Course[]
+  feedbacks Feedback[]
 }
 
 model Course {
@@ -45,6 +46,7 @@ model Topik {
   courseId Int
   course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
   pages    Page[]
+  feedbacks Feedback[]
 }
 
 model Page {
@@ -56,4 +58,18 @@ model Page {
 
   topikId Int
   topik   Topik @relation(fields: [topikId], references: [id], onDelete: Cascade)
+}
+
+model Feedback {
+  id        Int       @id @default(autoincrement())
+  userId    Int
+  topikId   Int
+  isiPesan  String    // Pesan feedback dari mahasiswa
+  balasan   String?   // Balasan dosen  (tapi jadi null kalau belum dibalas)
+
+  createdAt DateTime @default(now())
+  
+  topik  Topik  @relation(fields: [topikId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
 }
