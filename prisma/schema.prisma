@@ -21,6 +21,7 @@ model User {
   createdAt DateTime @default(now())
 
   courses Course[]
+  enrollments Enrollment[]
   feedbacks Feedback[]
 }
 
@@ -34,6 +35,7 @@ model Course {
   pembuatId Int
   pembuat   User    @relation(fields: [pembuatId], references: [id])
   topik     Topik[]
+  enrollments Enrollment[]
 }
 
 model Topik {
@@ -72,4 +74,17 @@ model Feedback {
   topik  Topik  @relation(fields: [topikId], references: [id], onDelete: Cascade)
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+}
+
+// Catatan siapa mengikuti course apa (untuk halaman My Progress)
+model Enrollment {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+
+  userId   Int
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  courseId Int
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId]) // satu course cuma bisa diikuti satu kali oleh user yang sama
 }

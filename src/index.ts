@@ -6,6 +6,8 @@ import authRoutes from "./routes/AuthRoutes";
 import topicRoutes from "./routes/topicRoutes";
 import pageRoutes from "./routes/pageRoutes";
 import feedbackRoutes from "./routes/feedbackRoutes";
+import userRoutes from "./routes/userRoutes";
+import enrollmentRoutes from "./routes/enrollmentRoutes";
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -33,6 +35,8 @@ app.use("/auth", authRoutes);
 app.use("/topics", topicRoutes);
 app.use("/pages", pageRoutes);
 app.use("/feedbacks", feedbackRoutes);
+app.use("/users", userRoutes);
+app.use("/enrollments", enrollmentRoutes);
 
 // ---- Start server ----
 app.listen(PORT, "0.0.0.0", () => {
