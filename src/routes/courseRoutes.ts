@@ -1,10 +1,14 @@
 import express from "express";
+import { authMiddleware } from "../middleware/authMiddleware";
 import * as courseController from "../controllers/courseController";
+import { uploadCourseGambar } from "../middleware/courseUploadMiddleware";
 
 const router = express.Router();
 
-// alamat lengkapnya jadi /courses (lihat app.use di index.ts)
 router.get("/", courseController.getAllCourses);
-router.post("/", courseController.createCourse);
+router.post("/", uploadCourseGambar, courseController.createCourse);
+
+router.put("/:id", authMiddleware, uploadCourseGambar, courseController.updateCourse);
+router.delete("/:id", authMiddleware, courseController.deleteCourse);
 
 export default router;

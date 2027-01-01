@@ -90,7 +90,7 @@ export const getPageById = async (req: Request, res: Response) => {
 // CREATE Page
 export const createPage = async (req: Request, res: Response) => {
     try {
-        const { judul, isi, gambar, urutan, topikId } = req.body;
+        const { judul, isi, urutan, topikId } = req.body ?? {};
 
         if (!judul || !isi || !topikId) {
             return res.status(400).json({
@@ -118,7 +118,7 @@ export const createPage = async (req: Request, res: Response) => {
             data: {
                 judul,
                 isi,
-                gambar: gambar || null,
+                gambar: req.file ? `uploads/${req.file.filename}` : null,
                 urutan: urutan ? Number(urutan) : 1,
                 topikId: Number(topikId)
             }
@@ -166,14 +166,15 @@ export const updatePage = async (req: Request, res: Response) => {
             });
         }
 
-        const { judul, isi, gambar, urutan } = req.body;
+        const { judul, isi, urutan } = req.body ?? {};
 
         const updatedPage = await prisma.page.update({
             where: { id },
             data: {
                 ...(judul !== undefined && { judul }),
                 ...(isi !== undefined && { isi }),
-                ...(gambar !== undefined && { gambar }),
+                // gambar lama tetap dipakai kalau tidak ada file baru
+                ...(req.file && { gambar: `uploads/${req.file.filename}` }),
                 ...(urutan !== undefined && { urutan: Number(urutan) })
             }
         });

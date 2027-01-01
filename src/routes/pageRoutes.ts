@@ -1,6 +1,8 @@
 import { Router } from "express";
 import { authMiddleware } from "../middleware/authMiddleware";
 
+import { uploadCourseGambar } from "../middleware/courseUploadMiddleware";
+
 import {
   getPagesByTopic,
   getPageById,
@@ -14,8 +16,8 @@ const router = Router();
 router.get("/topik/:topikId", authMiddleware, getPagesByTopic);
 router.get("/:id", getPageById);
 
-router.post("/", authMiddleware, createPage);
-router.put("/:id", authMiddleware, updatePage);
+router.post("/", authMiddleware, uploadCourseGambar, createPage);
+router.put("/:id", authMiddleware, uploadCourseGambar, updatePage);
 router.delete("/:id", authMiddleware, deletePage);
 
 export default router;

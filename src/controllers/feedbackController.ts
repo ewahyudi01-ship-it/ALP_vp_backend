@@ -30,7 +30,6 @@ export const replyFeedback = async (req: Request, res: Response) => {
       where: { id: Number(id) },
       data: {
         balasan: balasan,
-        repliedAt: new Date(),
       },
     });
 
