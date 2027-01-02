@@ -48,6 +48,11 @@ export const getFeedbacksByTopik = async (req: Request, res: Response) => {
       where: { topikId: Number(topikId) },
       include: {
         user: { select: { id: true, nama: true, role: true } },
+        topik: {
+          select: {
+            course: { select: { pembuatId: true } },
+          },
+        },
       },
       orderBy: { createdAt: "desc" },
     });
