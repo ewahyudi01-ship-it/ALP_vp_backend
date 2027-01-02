@@ -12,7 +12,7 @@ router.patch("/:id/reply", feedbackController.replyFeedback);
 // Ambil semua feedback di satu topik tertentu
 router.get("/topik/:topikId", feedbackController.getFeedbacksByTopik);
 
-// Inbox gabungan (untuk mahasiswa & dosen di halaman Profile)
-router.get("/inbox/:userId", feedbackController.getInbox);
+// delete
+router.delete("/:id", feedbackController.deleteFeedback);
 
 export default router;

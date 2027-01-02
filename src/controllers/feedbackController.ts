@@ -63,32 +63,17 @@ export const getFeedbacksByTopik = async (req: Request, res: Response) => {
   }
 };
 
-// 4. Inbox (otomatis menampilkan feedback yang dia kirim ATAU yang masuk ke kursusnya)
-export const getInbox = async (req: Request, res: Response) => {
+// 4. delete 
+export const deleteFeedback = async (req: Request, res: Response) => {
   try {
-    const { userId } = req.params;
+    const { id } = req.params;
 
-    const inbox = await prisma.feedback.findMany({
-      where: {
-        OR: [
-          { userId: Number(userId) },
-          { topik: { course: { pembuatId: Number(userId) } } },
-        ],
-      },
-      include: {
-        user: { select: { id: true, nama: true } },
-        topik: {
-          select: {
-            judul: true,
-            course: { select: { judul: true } },
-          },
-        },
-      },
-      orderBy: { createdAt: "desc" },
+    await prisma.feedback.delete({
+      where: { id: Number(id) },
     });
 
-    res.json(inbox);
+    res.json({ message: "Feedback dihapus" });
   } catch (error) {
-    res.status(500).json({ message: "Gagal mengambil inbox", error });
+    res.status(500).json({ message: "Gagal menghapus feedback", error });
   }
 };
